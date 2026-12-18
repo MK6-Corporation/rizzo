@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessoria para Visto Americano | Rizzo'sTur Viagens e Turismo</title>
+  <meta name="description" content="Assessoria premium para tirar ou renovar o visto americano: análise de perfil, DS-160, agendamento, simulação de entrevista e acompanhamento até o resultado.">
+  <meta name="theme-color" content="#050b1a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Seu visto americano começa aqui | Rizzo'sTur">
+  <meta property="og:description" content="Primeiro visto ou renovação: assessoria completa, do DS-160 à entrevista. Faça sua pré-análise gratuita.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('js-ready')},3500);</script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+<!-- filtro de tinta para os carimbos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="inked" in2="warp" scale="3"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="topo">
+  <div class="wrap hdr__in">
+    <a href="#topo" class="hdr__logo" aria-label="Rizzo'sTur — início"><img src="assets/img/logo.webp" alt="Rizzo'sTur Viagens e Turismo" width="720" height="282"></a>
+    <nav class="hdr__nav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#jornada">Jornada</a>
+      <a href="#renovacao">Renovação</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="#analise" class="pill pill--line magnetic"><span>Pré-análise gratuita</span><i class="arr"></i></a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true"><img src="assets/img/hero.webp" alt="" width="2200" height="1461"></div>
+  <svg class="rosette" viewBox="-300 -300 600 600" aria-hidden="true"><g id="rosette"></g></svg>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="kicker" data-intro><span class="kicker__line"></span>Assessoria especializada em visto americano</p>
+      <h1 class="hero__title">
+        <span class="ln"><span data-ln>Seu visto americano</span></span>
+        <span class="ln"><span data-ln><em>começa aqui.</em></span></span>
+      </h1>
+      <p class="hero__lead" data-intro>Do primeiro formulário ao dia da entrevista, conduzimos cada etapa do seu visto com método, cuidado e atenção aos detalhes.</p>
+      <div class="hero__ctas" data-intro>
+        <a href="#analise" class="btn-gold magnetic"><span>Fazer minha pré-análise</span><i class="arr"></i></a>
+        <a href="#jornada" class="link-u">Conhecer a jornada</a>
+      </div>
+      <ul class="hero__meta" data-intro>
+        <li><b>Primeiro visto</b><span>B1/B2 turismo e negócios</span></li>
+        <li><b>Renovação</b><span>com ou sem entrevista</span></li>
+        <li><b>Família</b><span>todos no mesmo processo</span></li>
+      </ul>
+    </div>
+
+    <!-- Passaporte 3D -->
+    <div class="pp-stage" data-intro-pp aria-label="Ilustração: passaporte recebendo os carimbos de cada etapa do processo" role="img">
+      <div class="pp-tilt">
+        <div class="pp" id="passport">
+          <div class="pp__page pp__page--right">
+            <div class="pp__guil"></div>
+            <p class="pp__hd"><span>VISTOS</span><span>VISAS</span><span>07</span></p>
+            <div class="pp__stamps" id="ppStamps"></div>
+          </div>
+          <div class="pp__cover" id="ppCover">
+            <div class="pp__face pp__face--front">
+              <span class="pp__foil pp__foil--top">ASSESSORIA DE VISTO</span>
+              <svg class="pp__emblem" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="url(#foil)" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="47" fill="none" stroke="url(#foil)" stroke-width=".7" stroke-dasharray="2 3"/>
+                <path d="M30 62 L52 84 L88 34" fill="none" stroke="url(#foil)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M70 30 L96 22 L86 46 L80 37 Z" fill="url(#foil)"/>
+                <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e5a6"/><stop offset=".45" stop-color="#d9ac45"/><stop offset=".7" stop-color="#a87a22"/><stop offset="1" stop-color="#f3d488"/></linearGradient></defs>
+              </svg>
+              <span class="pp__foil pp__foil--name">RIZZO'STUR</span>
+              <span class="pp__foil pp__foil--sub">VIAGENS E TURISMO</span>
+              <span class="pp__foil pp__foil--bottom">ESTADOS UNIDOS DA AMÉRICA</span>
+              <span class="pp__shine"></span>
+            </div>
+            <div class="pp__face pp__face--back">
+              <div class="pp__guil"></div>
+              <p class="pp__hd"><span>ASSESSORIA RIZZO'STUR</span></p>
+              <div class="pp__id">
+                <div class="pp__photo"><svg viewBox="0 0 60 72"><circle cx="30" cy="26" r="13"/><path d="M6 72c0-15 10.7-24 24-24s24 9 24 24"/></svg></div>
+                <dl>
+                  <dt>Portador / Holder</dt><dd>VOCÊ</dd>
+                  <dt>Destino / Destination</dt><dd>ESTADOS UNIDOS</dd>
+                  <dt>Status</dt><dd class="pp__status" id="ppStatus">EM PREPARAÇÃO</dd>
+                </dl>
+              </div>
+              <p class="pp__mrz">P&lt;BRARIZZOSTUR&lt;&lt;ASSESSORIA&lt;&lt;VISTO&lt;&lt;&lt;&lt;<br>EUA&lt;&lt;DS160&lt;CASV&lt;ENTREVISTA&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+            </div>
+          </div>
+        </div>
+        <div class="pp-shadow"></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#painel" class="hero__scroll" aria-label="Rolar"><span></span></a>
+</section>
+
+<!-- ================= PAINEL DE PARTIDAS ================= -->
+<section class="board" id="painel" aria-label="Painel ilustrativo de partidas">
+  <div class="wrap">
+    <div class="board__frame">
+      <div class="board__top">
+        <span class="board__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16.5 22 9l-1.2-2.2-7.6 2.6L7.4 3 5.6 3.7l3.2 7.3-4.6 1.6L2.6 11 1.4 11.5l1.8 3.4Z"/></svg> PARTIDAS <i>/ departures</i></span>
+        <span class="board__clock" id="boardClock">--:--</span>
+      </div>
+      <div class="board__head"><span>Destino</span><span class="board__c2">Motivo</span><span>Status do visto</span></div>
+      <div class="board__rows" id="boardRows"></div>
+      <p class="board__note">Cada viagem começa no mesmo lugar: um processo de visto bem conduzido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto paper">
+  <div class="wrap">
+    <p class="kicker kicker--dark"><span class="kicker__line"></span>Por que uma assessoria</p>
+    <p class="manifesto__text" id="manifesto">Visto americano não é sorte. É <em>preparo,</em> estratégia e cada detalhe no lugar certo — do primeiro formulário ao dia da entrevista.</p>
+    <div class="pains">
+      <article class="pain up"><span class="pain__n">I.</span><h3>Formulário DS-160</h3><p>Dezenas de perguntas técnicas, em inglês. Uma resposta inconsistente pode pesar na entrevista.</p></article>
+      <article class="pain up"><span class="pain__n">II.</span><h3>Agenda consular</h3><p>Datas no CASV e no consulado mudam o tempo todo. Saber quando e onde agendar faz diferença.</p></article>
+      <article class="pain up"><span class="pain__n">III.</span><h3>A entrevista</h3><p>Poucos minutos diante do oficial consular. Chegar preparado traz segurança e clareza nas respostas.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="services paper" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker kicker--dark"><span class="kicker__line"></span>Serviços</p>
+      <h2 class="h2 split">Dois caminhos. <em>Um único padrão</em> de excelência.</h2>
+    </div>
+    <div class="svc-grid">
+      <article class="svc up">
+        <div class="svc__media"><img src="assets/img/capitol.webp" alt="Avenida em Washington D.C. com o Capitólio ao fundo" width="1600" height="1180" loading="lazy"></div>
+        <div class="svc__body">
+          <div class="svc__top"><span class="svc__n">01</span><span class="svc__tag">Primeiro visto</span></div>
+          <h3>Assessoria completa para o seu visto</h3>
+          <p>Para quem vai tirar o visto de turismo ou negócios (B1/B2) pela primeira vez — sozinho ou com toda a família.</p>
+          <ul class="ticks">
+            <li>Análise de perfil</li><li>Preenchimento do DS-160</li><li>Agendamento CASV e entrevista</li><li>Simulação de entrevista</li><li>Acompanhamento do processo</li>
+          </ul>
+          <a href="#analise" class="btn-ink magnetic" data-servico="Primeiro visto"><span>Quero tirar meu visto</span><i class="arr"></i></a>
+        </div>
+      </article>
+      <article class="svc up">
+        <div class="svc__media"><img src="assets/img/liberty.webp" alt="Estátua da Liberdade e o skyline de Manhattan" width="1600" height="900" loading="lazy"></div>
+        <div class="svc__body">
+          <div class="svc__top"><span class="svc__n">02</span><span class="svc__tag svc__tag--gold">Renovação</span></div>
+          <h3>Renovação do visto americano</h3>
+          <p>Seu visto venceu ou está prestes a vencer? Verificamos se você pode renovar <strong>sem entrevista</strong>, conforme os critérios consulares.</p>
+          <ul class="ticks">
+            <li>Análise de elegibilidade</li><li>Orientação especializada</li><li>Suporte com a documentação</li><li>Acompanhamento do processo</li>
+          </ul>
+          <a href="#analise" class="btn-ink magnetic" data-servico="Renovação de visto"><span>Quero renovar meu visto</span><i class="arr"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JORNADA (5 carimbos) ================= -->
+<section class="journey" id="jornada">
+  <div class="journey__pin">
+    <div class="wrap journey__grid">
+      <div class="journey__intro">
+        <p class="kicker"><span class="kicker__line"></span>A jornada</p>
+        <h2 class="h2 h2--light">Seu visto em <em>cinco carimbos.</em></h2>
+        <div class="journey__count"><span id="jIdx">01</span><i></i><span>05</span></div>
+      </div>
+
+      <div class="journey__page" aria-hidden="true">
+        <div class="vpage">
+          <div class="pp__guil"></div>
+          <p class="pp__hd"><span>PÁGINA DE CONTROLE</span><span>RIZZO'STUR</span></p>
+          <div class="vpage__slots" id="jStamps"></div>
+          <div class="vpage__bar"><span id="jBar"></span></div>
+        </div>
+      </div>
+
+      <ol class="jsteps" id="jSteps">
+        <li class="jstep is-on" data-stamp="perfil"><span class="jstep__n">01</span><div><h3>Análise de perfil</h3><p>Entendemos sua viagem, sua situação profissional e seu histórico para definir a melhor estratégia antes de qualquer formulário.</p></div><div class="jstep__stamp"></div></li>
+        <li class="jstep" data-stamp="ds160"><span class="jstep__n">02</span><div><h3>Formulário DS-160</h3><p>Preenchemos o DS-160 com você e revisamos cada resposta, para que tudo fique coerente com o seu perfil.</p></div><div class="jstep__stamp"></div></li>
+        <li class="jstep" data-stamp="agenda"><span class="jstep__n">03</span><div><h3>Agendamento</h3><p>Orientamos o pagamento da taxa consular e agendamos o CASV e a entrevista nas melhores datas disponíveis.</p></div><div class="jstep__stamp"></div></li>
+        <li class="jstep" data-stamp="prep"><span class="jstep__n">04</span><div><h3>Preparação para a entrevista</h3><p>Simulação com as perguntas mais comuns, checklist de documentos e orientações para você chegar confiante.</p></div><div class="jstep__stamp"></div></li>
+        <li class="jstep" data-stamp="acomp"><span class="jstep__n">05</span><div><h3>Acompanhamento</h3><p>Seguimos ao seu lado pelo WhatsApp até o passaporte voltar com o resultado.</p></div><div class="jstep__stamp"></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NA PRÁTICA (bento animado) ================= -->
+<section class="bento-sec" id="pratica">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="kicker__line"></span>Na prática</p>
+      <h2 class="h2 h2--light split">O que fazemos <em>por você,</em> em cada detalhe.</h2>
+    </div>
+    <div class="bento">
+      <!-- DS-160 -->
+      <article class="tile tile--ds up" data-anim="ds">
+        <div class="tile__txt"><h3>DS-160 revisado linha a linha</h3><p>Você responde em português, a gente cuida de cada campo.</p></div>
+        <div class="ds">
+          <div class="ds__bar"><i></i><i></i><i></i><span>Formulário DS-160 · revisão</span></div>
+          <div class="ds__body" id="dsBody"></div>
+        </div>
+      </article>
+      <!-- Agenda -->
+      <article class="tile tile--cal up" data-anim="cal">
+        <div class="tile__txt"><h3>Agendamento estratégico</h3><p>CASV e consulado nas melhores datas disponíveis.</p></div>
+        <div class="cal">
+          <div class="cal__hd"><span id="calMonth">Agenda</span><span class="cal__badge" id="calBadge">buscando datas…</span></div>
+          <div class="cal__grid" id="calGrid"></div>
+          <p class="cal__legend"><span>CASV: <b id="calA">—</b></span><span>Consulado: <b id="calB">—</b></span></p>
+        </div>
+      </article>
+      <!-- Entrevista -->
+      <article class="tile tile--chat up" data-anim="chat">
+        <div class="tile__txt"><h3>Simulação de entrevista</h3><p>Treinamos as perguntas mais comuns do oficial consular.</p></div>
+        <div class="chat" id="chat"></div>
+      </article>
+      <!-- WhatsApp -->
+      <article class="tile tile--wa up" data-anim="wa">
+        <div class="tile__txt"><h3>Acompanhamento no WhatsApp</h3><p>Você sabe o que está acontecendo, sempre.</p></div>
+        <div class="notifs" id="notifs"></div>
+      </article>
+      <!-- Checklist -->
+      <article class="tile tile--chk up" data-anim="chk">
+        <div class="tile__txt"><h3>Checklist personalizado</h3><p>Documentos certos para o seu perfil.</p></div>
+        <ul class="chk" id="chk">
+          <li>Passaporte válido</li><li>Confirmação do DS-160</li><li>Comprovante da taxa consular</li><li>Agendamento CASV e consulado</li><li>Documentos de vínculo com o Brasil</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINOS (horizontal) ================= -->
+<section class="dest" id="destinos">
+  <div class="dest__pin">
+    <div class="wrap dest__head">
+      <p class="kicker"><span class="kicker__line"></span>Depois do visto</p>
+      <h2 class="h2 h2--light">Para onde o seu visto <em>vai te levar.</em></h2>
+    </div>
+    <div class="dest__track" id="destTrack">
+      <figure class="dcard"><div class="dcard__img"><img src="assets/img/brooklyn.webp" alt="Ponte do Brooklyn com Manhattan ao fundo" width="1400" height="815" loading="lazy"></div><figcaption><b>Nova York</b><span>40.7128° N · 74.0060° W</span></figcaption></figure>
+      <figure class="dcard"><div class="dcard__img"><img src="assets/img/washington.webp" alt="Cerejeiras em flor e o Monumento a Washington" width="1400" height="931" loading="lazy"></div><figcaption><b>Washington, D.C.</b><span>38.9072° N · 77.0369° W</span></figcaption></figure>
+      <figure class="dcard"><div class="dcard__img"><img src="assets/img/goldengate.webp" alt="Ponte Golden Gate em São Francisco" width="1400" height="788" loading="lazy"></div><figcaption><b>São Francisco</b><span>37.7749° N · 122.4194° W</span></figcaption></figure>
+      <figure class="dcard"><div class="dcard__img"><img src="assets/img/timessquare.webp" alt="Times Square ao entardecer" width="1400" height="933" loading="lazy"></div><figcaption><b>Times Square</b><span>40.7580° N · 73.9855° W</span></figcaption></figure>
+      <figure class="dcard"><div class="dcard__img"><img src="assets/img/nyc-night.webp" alt="Ponte de Williamsburg e Manhattan à noite" width="1400" height="933" loading="lazy"></div><figcaption><b>Manhattan à noite</b><span>40.7831° N · 73.9712° W</span></figcaption></figure>
+      <a href="#analise" class="dcard dcard--cta"><span>Seu próximo destino começa com a pré-análise</span><i class="arr arr--lg"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RENOVAÇÃO + VERIFICADOR ================= -->
+<section class="renew" id="renovacao">
+  <div class="renew__bg" aria-hidden="true"><img src="assets/img/nyc-aerial.webp" alt="" width="2000" height="1332" loading="lazy"></div>
+  <div class="wrap renew__grid">
+    <div class="renew__copy">
+      <p class="kicker"><span class="kicker__line"></span>Renovação</p>
+      <h2 class="h2 h2--light split">Seu visto venceu ou está <em>prestes a vencer?</em></h2>
+      <p class="up">Muitas pessoas podem renovar <strong>sem passar por nova entrevista</strong>. Os critérios são definidos pelo consulado e mudam com frequência — por isso a análise de elegibilidade é o primeiro passo.</p>
+      <p class="up">Antecipe sua renovação e evite imprevistos na hora de viajar.</p>
+    </div>
+
+    <div class="verif up" id="verif">
+      <div class="verif__hd">
+        <div><span class="verif__k">Verificador rápido</span><h3>Renovação sem entrevista?</h3></div>
+        <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="27" id="ringFg"/><text x="32" y="37" id="ringTxt">0/4</text></svg>
+      </div>
+      <ol class="verif__q">
+        <li><p>Seu visto anterior era de turismo/negócios (B1/B2)?</p><div class="yn" data-q="0"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></li>
+        <li><p>Ele ainda é válido ou venceu há menos de 12 meses?</p><div class="yn" data-q="1"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></li>
+        <li><p>Você tinha 18 anos ou mais quando ele foi emitido?</p><div class="yn" data-q="2"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></li>
+        <li><p>Você nunca teve um visto negado depois disso?</p><div class="yn" data-q="3"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></li>
+      </ol>
+      <p class="verif__res" id="verifRes">Responda as 4 perguntas para ver o indicativo.</p>
+      <a href="#analise" class="btn-gold btn-gold--full magnetic" id="verifCta" data-servico="Renovação de visto"><span>Confirmar com um especialista</span><i class="arr"></i></a>
+      <small>Indicativo apenas. Os critérios de dispensa de entrevista são definidos pelo consulado e podem mudar a qualquer momento.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FICHA DE PRÉ-ANÁLISE ================= -->
+<section class="apply" id="analise">
+  <div class="wrap apply__grid">
+    <div class="apply__intro">
+      <p class="kicker"><span class="kicker__line"></span>Pré-análise gratuita</p>
+      <h2 class="h2 h2--light split">Sua análise começa <em>em 1 minuto.</em></h2>
+      <p class="up">Responda a ficha ao lado. Um especialista analisa seu perfil e chama você no WhatsApp com o melhor caminho para o seu visto.</p>
+      <ul class="apply__list up">
+        <li>Sem compromisso</li><li>Dados protegidos (LGPD)</li><li>Resposta pelo WhatsApp</li>
+      </ul>
+    </div>
+
+    <form class="ficha up" id="leadForm" novalidate>
+      <div class="ficha__guil"></div>
+      <header class="ficha__hd">
+        <img src="assets/img/logo.webp" alt="" width="720" height="282" class="ficha__logo">
+        <div><span>Ficha de pré-análise</span><b id="fichaNo">Nº RZ-0000</b></div>
+      </header>
+      <div class="ficha__slots" id="fichaSlots" aria-hidden="true"></div>
+      <p class="ficha__count" id="quizCount">Pergunta 1 de 6</p>
+
+      <fieldset class="qstep is-active" data-step="1">
+        <legend>Como podemos ajudar você?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="servico" value="Primeiro visto" required><span>Tirar o primeiro visto</span></label>
+          <label class="opt"><input type="radio" name="servico" value="Renovação de visto"><span>Renovar meu visto</span></label>
+          <label class="opt"><input type="radio" name="servico" value="Visto negado anteriormente"><span>Já tive visto negado</span></label>
+          <label class="opt"><input type="radio" name="servico" value="Outro tipo de visto (estudante/trabalho)"><span>Outro tipo de visto</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="qstep" data-step="2">
+        <legend>Para quantas pessoas é o visto?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pessoas" value="Só para mim" required><span>Só para mim</span></label>
+          <label class="opt"><input type="radio" name="pessoas" value="2 pessoas"><span>2 pessoas</span></label>
+          <label class="opt"><input type="radio" name="pessoas" value="3 a 4 pessoas"><span>3 a 4 pessoas</span></label>
+          <label class="opt"><input type="radio" name="pessoas" value="5 ou mais"><span>5 ou mais</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="qstep" data-step="3">
+        <legend>Qual o objetivo da viagem?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="objetivo" value="Turismo" required><span>Turismo / férias</span></label>
+          <label class="opt"><input type="radio" name="objetivo" value="Negócios / eventos"><span>Negócios / eventos</span></label>
+          <label class="opt"><input type="radio" name="objetivo" value="Visitar família ou amigos"><span>Visitar família ou amigos</span></label>
+          <label class="opt"><input type="radio" name="objetivo" value="Estudos / intercâmbio"><span>Estudos / intercâmbio</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="qstep" data-step="4">
+        <legend>Quando pretende viajar?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="quando" value="Nos próximos 3 meses" required><span>Nos próximos 3 meses</span></label>
+          <label class="opt"><input type="radio" name="quando" value="Entre 3 e 6 meses"><span>Entre 3 e 6 meses</span></label>
+          <label class="opt"><input type="radio" name="quando" value="Entre 6 e 12 meses"><span>Entre 6 e 12 meses</span></label>
+          <label class="opt"><input type="radio" name="quando" value="Ainda sem data"><span>Ainda sem data</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="qstep" data-step="5">
+        <legend id="q5legend">Você já tem passaporte válido?</legend>
+        <div class="opts" id="q5opts"></div>
+      </fieldset>
+      <fieldset class="qstep" data-step="6">
+        <legend>Sua situação profissional hoje</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="profissao" value="CLT / servidor público" required><span>CLT / servidor público</span></label>
+          <label class="opt"><input type="radio" name="profissao" value="Empresário / autônomo"><span>Empresário / autônomo</span></label>
+          <label class="opt"><input type="radio" name="profissao" value="Aposentado"><span>Aposentado</span></label>
+          <label class="opt"><input type="radio" name="profissao" value="Estudante / outro"><span>Estudante / outro</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="qstep" data-step="7">
+        <legend>Para onde enviamos sua análise?</legend>
+        <div class="fields">
+          <label class="fld"><input type="text" name="nome" autocomplete="name" required minlength="3" placeholder=" "><span>Nome completo</span></label>
+          <label class="fld"><input type="tel" name="whatsapp" autocomplete="tel" required inputmode="numeric" placeholder=" "><span>WhatsApp com DDD</span></label>
+          <label class="fld"><input type="text" name="cidade" autocomplete="address-level2" required placeholder=" "><span>Cidade / UF</span></label>
+          <label class="fld"><input type="email" name="email" autocomplete="email" placeholder=" "><span>E-mail (opcional)</span></label>
+          <label class="consent"><input type="checkbox" name="consentimento" required><span>Autorizo a Rizzo'sTur a entrar em contato pelo WhatsApp e tratar meus dados conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+        </div>
+      </fieldset>
+
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid"><input type="hidden" name="pagina"><input type="hidden" name="perfil"><input type="hidden" name="verificador"><input type="hidden" name="ficha">
+
+      <p class="ficha__err" id="quizError" role="alert"></p>
+      <div class="ficha__nav">
+        <button type="button" class="ficha__back" id="quizBack" hidden>← Voltar</button>
+        <button type="button" class="btn-ink" id="quizNext" hidden><span>Continuar</span><i class="arr"></i></button>
+        <button type="submit" class="btn-gold" id="quizSubmit" hidden><span>Receber minha análise</span><i class="arr"></i></button>
+      </div>
+      <div class="ficha__final" id="fichaFinal" aria-hidden="true"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq paper" id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="kicker kicker--dark"><span class="kicker__line"></span>Dúvidas frequentes</p>
+      <h2 class="h2 split">Perguntas que <em>todo mundo</em> faz.</h2>
+      <a href="#" class="link-u link-u--dark js-wa">Prefere perguntar direto? Fale no WhatsApp</a>
+    </div>
+    <div class="acc">
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">A assessoria garante a aprovação do visto?</button><div class="acc__a"><div><p>Não. Nenhuma agência pode garantir aprovação: a decisão é exclusiva do oficial consular. Nosso trabalho é fazer você chegar à entrevista com o processo correto, documentos organizados e preparado para responder com segurança.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">A taxa consular está incluída na assessoria?</button><div class="acc__a"><div><p>Não. A taxa consular (MRV) é paga diretamente ao governo americano e é separada do serviço de assessoria. Orientamos você em todo o processo de pagamento.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">Posso renovar meu visto sem entrevista?</button><div class="acc__a"><div><p>Em muitos casos, sim. A dispensa de entrevista depende de critérios definidos pelo consulado — como o tipo do visto anterior, há quanto tempo ele venceu e o histórico do solicitante — e esses critérios mudam. Fazemos a análise de elegibilidade antes de iniciar.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">Quanto tempo leva o processo?</button><div class="acc__a"><div><p>Depende principalmente da agenda de entrevistas do consulado, que varia ao longo do ano. Na pré-análise informamos as datas disponíveis e o melhor momento para começar.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">Já tive um visto negado. Posso tentar de novo?</button><div class="acc__a"><div><p>Sim, é possível fazer uma nova solicitação. Analisamos o que mudou no seu perfil desde a última tentativa para orientar o melhor momento e a melhor forma de reaplicar.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">Vocês fazem o visto da família toda, inclusive crianças?</button><div class="acc__a"><div><p>Sim. Organizamos o processo de todos os membros da família, cuidando dos formulários e do agendamento em conjunto.</p></div></div></div>
+      <div class="acc__it up"><button class="acc__q" type="button" aria-expanded="false">Como é o atendimento?</button><div class="acc__a"><div><p>O atendimento é feito pelo WhatsApp, com toda a praticidade e um especialista acompanhando você em cada etapa.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARTÃO DE EMBARQUE ================= -->
+<section class="final" id="embarque">
+  <div class="final__bg" aria-hidden="true"><img src="assets/img/wing.webp" alt="" width="2000" height="1328" loading="lazy"></div>
+  <div class="wrap final__in">
+    <h2 class="h2 h2--light split">Sua viagem começa com <em>o visto certo.</em></h2>
+    <div class="bpass up">
+      <div class="bpass__main">
+        <div class="bpass__hd"><img src="assets/img/logo.webp" alt="" width="720" height="282"><span>Cartão de embarque · <i>boarding pass</i></span></div>
+        <div class="bpass__route">
+          <div><small>De</small><b>BRA</b><span>Brasil</span></div>
+          <div class="bpass__fly"><span class="bpass__dots"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16.5 22 9l-1.2-2.2-7.6 2.6L7.4 3 5.6 3.7l3.2 7.3-4.6 1.6L2.6 11 1.4 11.5l1.8 3.4Z"/></svg></div>
+          <div><small>Para</small><b>USA</b><span>Estados Unidos</span></div>
+        </div>
+        <div class="bpass__info">
+          <div><small>Passageiro</small><b>Você</b></div>
+          <div><small>Assessoria</small><b>Rizzo'sTur</b></div>
+          <div><small>Embarque</small><b>Com o visto em mãos</b></div>
+        </div>
+      </div>
+      <div class="bpass__stub">
+        <div class="bpass__code" id="barcode" aria-hidden="true"><span class="bpass__scan"></span></div>
+        <a href="#analise" class="btn-gold btn-gold--full magnetic"><span>Começar agora</span><i class="arr"></i></a>
+        <a href="#" class="bpass__wa js-wa">ou fale no WhatsApp (61) 99394-1515</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div><img src="assets/img/logo.webp" alt="Rizzo'sTur Viagens e Turismo" width="720" height="282" loading="lazy" class="ftr__logo"><p>Assessoria para visto americano e agência de viagens.</p></div>
+      <div><h4>Contato</h4><p><a href="#" class="js-wa">WhatsApp (61) 99394-1515</a></p><p><a href="https://www.instagram.com/rizzostur" target="_blank" rel="noopener">Instagram @rizzostur</a></p></div>
+      <div><h4>Empresa</h4><p>CNPJ: [PREENCHER]</p><p>Cadastur: [PREENCHER]</p><p><a href="privacidade.html">Política de Privacidade</a></p></div>
+    </div>
+    <p class="ftr__big" aria-hidden="true">Rizzo'sTur</p>
+    <div class="ftr__legal">
+      <p>A Rizzo'sTur é uma agência de viagens que presta serviço de assessoria e não possui vínculo com o governo dos Estados Unidos, a Embaixada ou os Consulados americanos. A aprovação do visto é decisão exclusiva da autoridade consular. Taxas consulares não estão incluídas no valor da assessoria. Fotos ilustrativas.</p>
+      <p>© <span id="year"></span> Rizzo'sTur Viagens e Turismo.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-fab js-wa" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.9-11 10.9Zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.3-.3-.4-.6-.5Z"/></svg>
+  <span>Fale com um especialista</span>
+</a>
+
+</body>
+</html>
