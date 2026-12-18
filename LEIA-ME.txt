@@ -1,0 +1,3 @@
+Veja README.md. Para trocar Pixel/WhatsApp/planilha, edite assets/js/config.js.
+Eventos do Pixel: PageView (todas), ViewContent (seção Serviços), InitiateCheckout (1º toque na ficha),
+Contact (cliques no WhatsApp), Lead (obrigado.html, 1 vez por envio).
