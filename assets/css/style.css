@@ -325,7 +325,6 @@ button{font:inherit;color:inherit}
 .dcard figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 4px 0}
 .dcard b{font-family:var(--serif);font-weight:400;font-size:1.6rem}
 .dcard span{font-family:var(--mono);font-size:.7rem;color:var(--muted-l)}
-.dcard--cta{display:flex;flex-direction:column;justify-content:space-between;padding:34px;border-radius:22px;background:var(--foil);color:var(--ink);aspect-ratio:4/5;align-self:flex-start;font-family:var(--serif);font-size:2.2rem;line-height:1.05}
 @media(min-width:1000px){
   .dest__pin{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0}
   .dest__track{overflow:visible;padding-left:max(22px,(100vw - var(--wrap))/2);width:max-content;scroll-snap-type:none}
